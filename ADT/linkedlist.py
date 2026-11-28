@@ -54,6 +54,40 @@ def AddToStart(val):
     startPointer = curr
     return True
 
+def deleteFromStart():
+    global LinkedList, startPointer, emptyList
+    if startPointer == -1:
+        print("Cannot delete, list empty")
+        return
+    curr = startPointer
+    startPointer = LinkedList[startPointer].nextNode
+    
+    
+    temp = LinkedList[curr].data
+    LinkedList[curr].data = 0
+    LinkedList[curr].nextNode = emptyList
+    emptyList = curr
+    print(temp, " was deleted from beginning")
+
+def deletionFromEnd():
+    global LinkedList, startPointer, emptyList
+    if startPointer == -1:
+        print("Cannot delete, list is empty")
+        return
+    
+    prev = -1
+    ptr = startPointer
+    while LinkedList[ptr].nextNode != -1:
+        prev = ptr
+        ptr = LinkedList[ptr].nextNode
+    
+    LinkedList[ptr].nextNode = emptyList
+    emptyList = ptr
+    temp = LinkedList[ptr].data
+    LinkedList[ptr].data = 0
+    
+    LinkedList[prev].nextNode = -1
+    print(temp, " was deleted")    
 
 # print("Before")
 # outputNodes(LinkedList, startPointer)
@@ -109,5 +143,12 @@ if res == True:
 else:
     print("Not added")
 print("After:")
+outputNodes(LinkedList, startPointer)
+deleteFromStart()
+deleteFromStart()
+deleteFromStart()
+outputNodes(LinkedList, startPointer)
+deletionFromEnd()
+deletionFromEnd()
 outputNodes(LinkedList, startPointer)
         
